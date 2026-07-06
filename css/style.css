@@ -166,6 +166,26 @@ nav a.active {
   color: rgba(255, 255, 255, 0.95);
 }
 
+.btn-cv {
+  display: inline-block;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  padding: 0.75rem 1.9rem;
+  background: #ffffff;
+  color: #111111;
+  font-size: clamp(0.72rem, 1.1vw, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn-cv:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(255, 255, 255, 0.18);
+  background: #f0f0f0;
+}
+
 /* ── Shared image frames ── */
 .img-frame {
   border: 1px solid rgba(255, 255, 255, 0.18);
