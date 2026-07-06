@@ -1,0 +1,613 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;700;800&display=swap');
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  background: radial-gradient(ellipse at 30% 20%, #2a2a2a 0%, #111111 45%, #000000 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Navigation ── */
+nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding: 2rem clamp(1.5rem, 4vw, 3rem);
+}
+
+nav a {
+  font-size: clamp(0.75rem, 1.2vw, 0.9rem);
+  font-weight: 200;
+  letter-spacing: 0.04em;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+nav a:hover {
+  opacity: 0.65;
+}
+
+nav a.active {
+  font-weight: 400;
+}
+
+/* ── Decorative elements ── */
+.deco-line-top {
+  position: fixed;
+  top: 2.6rem;
+  left: 0;
+  width: clamp(120px, 32vw, 420px);
+  height: 1px;
+  background: #ffffff;
+  z-index: 50;
+}
+
+.deco-line-bottom {
+  position: fixed;
+  bottom: 2.6rem;
+  right: 0;
+  width: clamp(120px, 32vw, 420px);
+  height: 1px;
+  background: #ffffff;
+  z-index: 50;
+}
+
+.deco-dots {
+  position: fixed;
+  bottom: 2.4rem;
+  left: clamp(1.5rem, 4vw, 3rem);
+  display: flex;
+  gap: 8px;
+  z-index: 50;
+}
+
+.deco-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+/* ── Cover page ── */
+.page-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.page-cover h1 {
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1;
+}
+
+/* ── About page ── */
+.page-about {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 6rem clamp(1.5rem, 5vw, 4rem) 5rem;
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2.5rem, 7vw, 5.5rem);
+  max-width: 960px;
+  width: 100%;
+  margin-left: -2vw;
+}
+
+.photo-frame {
+  flex-shrink: 0;
+  width: clamp(220px, 28vw, 340px);
+  height: clamp(220px, 28vw, 340px);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.about-content {
+  flex: 1;
+  max-width: 520px;
+}
+
+.about-content h1 {
+  font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+  line-height: 1.05;
+}
+
+.about-content p {
+  font-size: clamp(0.82rem, 1.3vw, 0.95rem);
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* ── Shared image frames ── */
+.img-frame {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+}
+
+.img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Education page ── */
+.page-education {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 6rem clamp(1.5rem, 5vw, 4rem) 5rem;
+}
+
+.education-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2.5rem, 7vw, 5rem);
+  max-width: 1050px;
+  width: 100%;
+}
+
+.education-content {
+  flex: 0 1 340px;
+}
+
+.education-content h1 {
+  font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin-bottom: 0.5rem;
+}
+
+.education-entry {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.education-entry h2 {
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.education-entry p {
+  font-size: clamp(0.78rem, 1.2vw, 0.9rem);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.01em;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 5px;
+  width: clamp(260px, 36vw, 400px);
+  height: clamp(220px, 30vw, 340px);
+  flex-shrink: 0;
+}
+
+.photo-grid .img-frame--tall {
+  grid-row: 1 / 3;
+}
+
+/* ── Experience page ── */
+.page-experience {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 6rem clamp(1.5rem, 5vw, 4rem) 5rem;
+}
+
+.experience-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2rem, 6vw, 4.5rem);
+  max-width: 1050px;
+  width: 100%;
+}
+
+.experience-image {
+  flex-shrink: 0;
+}
+
+.img-frame--wide {
+  width: clamp(260px, 40vw, 460px);
+  height: clamp(200px, 28vw, 320px);
+}
+
+.experience-content {
+  flex: 1;
+  max-width: 420px;
+}
+
+.experience-content h1 {
+  font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin-bottom: 0.25rem;
+}
+
+.experience-section {
+  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.experience-section h2 {
+  font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.experience-section ul {
+  list-style: none;
+}
+
+.experience-section li {
+  font-size: clamp(0.75rem, 1.15vw, 0.88rem);
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.55);
+  padding-left: 0.85rem;
+  position: relative;
+}
+
+.experience-section li + li {
+  margin-top: 0.15rem;
+}
+
+.experience-section li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ── My Work page ── */
+.page-my-work {
+  width: 100%;
+}
+
+.work-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 6rem clamp(1.5rem, 4vw, 3rem) 4rem;
+  text-align: center;
+}
+
+.work-hero h1 {
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+
+.work-hero p {
+  font-size: clamp(0.78rem, 1.3vw, 0.92rem);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 420px;
+  line-height: 1.6;
+}
+
+.work-showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(3rem, 8vh, 5rem);
+  padding: 0 clamp(1.5rem, 5vw, 4rem) clamp(5rem, 10vh, 7rem);
+}
+
+.work-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1200px;
+  perspective: 1200px;
+}
+
+.work-row--two {
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.work-row--four {
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 0 1 auto;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.4s ease;
+  will-change: transform;
+}
+
+.project-card:hover {
+  transform: scale(1.08) translateY(-12px);
+  z-index: 10;
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55));
+}
+
+.project-frame {
+  width: clamp(140px, 16vw, 200px);
+  height: clamp(100px, 12vw, 145px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+  margin-bottom: 0.85rem;
+  transition: border-color 0.4s ease;
+}
+
+.project-frame--lg {
+  width: clamp(220px, 28vw, 320px);
+  height: clamp(155px, 20vw, 225px);
+}
+
+.project-card:hover .project-frame {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.project-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-card h2 {
+  font-size: clamp(0.72rem, 1.1vw, 0.88rem);
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 0.35rem;
+  max-width: 220px;
+}
+
+.work-row--two .project-card h2 {
+  font-size: clamp(0.82rem, 1.25vw, 1rem);
+  max-width: 320px;
+}
+
+.project-link {
+  font-size: clamp(0.62rem, 0.95vw, 0.75rem);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.7);
+  word-break: break-all;
+  max-width: 220px;
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+
+.work-row--two .project-link {
+  max-width: 320px;
+}
+
+.project-card:hover .project-link {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* ── Cursor-following link preview ── */
+.cursor-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 165px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: #0d0d0d;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  z-index: 300;
+  opacity: 0;
+  transform: translate(18px, 18px) scale(0.92);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  will-change: transform, opacity;
+}
+
+.cursor-preview.is-visible {
+  opacity: 1;
+  transform: translate(18px, 18px) scale(1);
+}
+
+.cursor-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cursor-preview .cursor-preview__label {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.65rem;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.85);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+}
+
+@media (max-width: 768px), (hover: none) {
+  .cursor-preview {
+    display: none;
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  nav {
+    position: static;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 1.5rem 1rem 0;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .deco-line-top {
+    top: auto;
+    position: absolute;
+  }
+
+  .page-about {
+    padding-top: 1rem;
+  }
+
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-content {
+    max-width: 100%;
+  }
+
+  .education-container,
+  .experience-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .education-content,
+  .experience-content {
+    flex: unset;
+    max-width: 100%;
+  }
+
+  .experience-section li {
+    text-align: left;
+  }
+
+  .photo-grid {
+    width: min(100%, 360px);
+    height: 280px;
+  }
+
+  .img-frame--wide {
+    width: min(100%, 400px);
+    height: 240px;
+  }
+
+  .work-row--two,
+  .work-row--four {
+    gap: 2rem;
+  }
+
+  .project-card:hover {
+    transform: scale(1.04) translateY(-6px);
+  }
+}
+
+@media (max-width: 480px) {
+  nav a {
+    font-size: 0.7rem;
+  }
+
+  .deco-dots span {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* ── Thank You page ── */
+.page-thankyou {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  text-align: center;
+  padding: 6rem clamp(1.5rem, 5vw, 4rem) 5rem;
+}
+
+.page-thankyou h1 {
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 1.1rem;
+}
+
+.page-thankyou p {
+  font-size: clamp(0.85rem, 1.6vw, 1.15rem);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.75);
+  letter-spacing: 0.01em;
+}
+
+/* ── Single-page scroll sections ── */
+section[id] {
+  scroll-margin-top: 2rem;
+}
